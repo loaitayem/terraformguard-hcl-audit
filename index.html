@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audit Terraform HCL and cloud IAM in your browser. Inspect findings, preview hardening changes and export a report.">
+  <title>TerraformGuard · Terraform HCL &amp; IAM Playground</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div class="shell masthead">
+      <div>
+        <h1>TerraformGuard</h1>
+        <p>Terraform HCL &amp; IAM playground</p>
+      </div>
+      <a href="https://github.com/loaitayem/terraformguard-hcl-audit" rel="noopener noreferrer">View on GitHub ↗</a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="privacy" aria-labelledby="privacy-heading">
+      <div>
+        <h2 id="privacy-heading">Your Terraform stays in this tab</h2>
+        <p>The page loads its assets from this site. Audits and downloads run in browser memory.</p>
+      </div>
+      <div class="privacy-action">
+        <button type="button" id="verify-egress" class="secondary">Verify Zero Network Egress</button>
+        <p id="egress-status" role="status"></p>
+      </div>
+    </section>
+
+    <noscript><p>Enable JavaScript to run the audit locally.</p></noscript>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-heading">
+        <h2 id="input-heading">Terraform input</h2>
+        <div class="input-controls">
+          <label for="preset">Load a preset
+            <select id="preset"><option value="">Custom HCL</option></select>
+          </label>
+          <label for="file-type">File type
+            <select id="file-type"><option value="tf">.tf</option><option value="tfvars">.tfvars</option></select>
+          </label>
+        </div>
+        <p class="help" id="preset-description"></p>
+        <label for="source">HCL editor</label>
+        <textarea id="source" rows="18" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="input-help"></textarea>
+        <p class="help" id="input-help">Paste HCL or drop one .tf or .tfvars file here. Limit 1 MiB.</p>
+        <label for="terraform-file">Open a local file</label>
+        <input id="terraform-file" type="file" accept=".tf,.tfvars">
+        <p class="help" id="file-status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-heading">
+        <h2 id="audit-heading">Posture audit</h2>
+        <dl class="metrics">
+          <div><dt>Score / 100</dt><dd id="score">—</dd></div>
+          <div><dt>Grade</dt><dd><span id="grade" class="grade">—</span></dd></div>
+          <div><dt>Findings</dt><dd id="count">—</dd></div>
+        </dl>
+        <p class="help" id="audit-status" role="status"></p>
+        <div class="filters">
+          <label for="severity">Severity
+            <select id="severity"><option value="">All severities</option></select>
+          </label>
+          <label for="rule">Rule
+            <select id="rule"><option value="">All rules</option></select>
+          </label>
+          <label for="search">Search findings
+            <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Search by keyword">
+          </label>
+        </div>
+        <div class="table-scroll" role="region" aria-label="Audit findings" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Rule</th><th scope="col">Severity</th><th scope="col">Line / col</th><th scope="col">Finding and remediation</th></tr></thead>
+            <tbody id="findings"></tbody>
+          </table>
+        </div>
+        <p class="help" id="filter-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="panel" aria-labelledby="diff-heading">
+      <h2 id="diff-heading">Hardening diff</h2>
+      <p class="help">Review suggested additions against the original HCL before applying them. Findings, the preview, and downloads omit source values.</p>
+      <pre id="diff" aria-label="Unified diff preview" tabindex="0"></pre>
+      <div class="exports">
+        <button id="sarif" type="button" disabled>Download SARIF 2.1.0</button>
+        <button id="csv" type="button" disabled>Download CSV</button>
+        <button id="markdown" type="button" disabled>Download Markdown</button>
+      </div>
+      <p class="help" id="export-status" role="status"></p>
+    </section>
+
+    <section class="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">TerraformGuard for VS Code</h2>
+      <p><strong>Free</strong> includes local HCL and IAM auditing with 16 rules.</p>
+      <p><strong>Pro · $19</strong> adds hardening previews and report exports in VS Code. Pro checkout is opening soon.</p>
+    </section>
+  </main>
+  <footer class="shell">Built with AI assistance. The audit covers one file and the bundled rules. Use a Terraform plan and runtime checks for deployment and compliance review.</footer>
+</body>
+</html>
