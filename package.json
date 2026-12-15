@@ -1,0 +1,92 @@
+{
+  "name": "terraformguard-hcl-audit",
+  "displayName": "TerraformGuard \u2014 Terraform HCL & IAM Auditor",
+  "description": "Audit Terraform HCL, cloud IAM, networking, and state guardrails locally in VS Code.",
+  "version": "1.0.0",
+  "publisher": "loaitayem",
+  "license": "MIT",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "galleryBanner": {
+    "color": "#181333",
+    "theme": "dark"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "terraform",
+    "hcl",
+    "iam",
+    "security",
+    "aws",
+    "gcp",
+    "azure"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:terraform",
+    "onLanguage:terraform-vars"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "terraformguard.auditActive",
+        "title": "Audit Active File and Module",
+        "category": "TerraformGuard"
+      },
+      {
+        "command": "terraformguard.previewFixDiff",
+        "title": "Preview Safe Hardening Diff (Pro)",
+        "category": "TerraformGuard"
+      },
+      {
+        "command": "terraformguard.exportReport",
+        "title": "Export Audit Report (Pro)",
+        "category": "TerraformGuard"
+      },
+      {
+        "command": "terraformguard.enterLicense",
+        "title": "Enter Pro License",
+        "category": "TerraformGuard"
+      },
+      {
+        "command": "terraformguard.clearLicense",
+        "title": "Remove Pro License",
+        "category": "TerraformGuard"
+      },
+      {
+        "command": "terraformguard.buyPro",
+        "title": "Get Pro ($19)",
+        "category": "TerraformGuard"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "package": "node scripts/pack-vsix.mjs",
+    "hygiene": "node scripts/hygiene.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loaitayem/terraformguard-hcl-audit.git"
+  },
+  "homepage": "https://loaitayem.github.io/terraformguard-hcl-audit/",
+  "bugs": {
+    "url": "https://github.com/loaitayem/terraformguard-hcl-audit/issues"
+  }
+}
