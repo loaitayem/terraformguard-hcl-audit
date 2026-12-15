@@ -72,3 +72,7 @@ order and omit source excerpts and Terraform values.
 
 Install the local package via **Extensions: Install from VSIX…**. This
 extension was built with AI assistance. License is MIT.
+
+## Also from the same maker
+
+GuardSuite runs six other offline audits (env files, OpenAPI, GitHub Actions, Dockerfiles, SQL migrations, Kubernetes) over a whole repository with CI gates and report files. Free in-browser playground: https://loaitayem.github.io/guardsuite-cli/ . Pro command line tool ($29, one-time): https://loaitayem.itch.io/guardsuite-cli
