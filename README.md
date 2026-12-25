@@ -78,3 +78,5 @@ extension was built with AI assistance. Free to use, not to resell: see `LICENSE
 ## Also from the same maker
 
 GuardSuite runs six other offline audits (env files, OpenAPI, GitHub Actions, Dockerfiles, SQL migrations, Kubernetes) over a whole repository with CI gates and report files. Free in-browser playground: https://loaitayem.github.io/guardsuite-cli/ . Pro command line tool ($29, one-time): https://loaitayem.itch.io/guardsuite-cli
+
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
