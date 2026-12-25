@@ -1,6 +1,6 @@
 {
   "name": "terraformguard-hcl-audit",
-  "displayName": "TerraformGuard \u2014 Terraform HCL & IAM Auditor",
+  "displayName": "InfraLantern \u2014 Terraform HCL & IAM Auditor",
   "description": "Audit Terraform HCL, cloud IAM, networking, and state guardrails locally in VS Code.",
   "version": "1.0.0",
   "publisher": "loaitayem",
@@ -47,32 +47,32 @@
       {
         "command": "terraformguard.auditActive",
         "title": "Audit Active File and Module",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       },
       {
         "command": "terraformguard.previewFixDiff",
         "title": "Preview Safe Hardening Diff (Pro)",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       },
       {
         "command": "terraformguard.exportReport",
         "title": "Export Audit Report (Pro)",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       },
       {
         "command": "terraformguard.enterLicense",
         "title": "Enter Pro License",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       },
       {
         "command": "terraformguard.clearLicense",
         "title": "Remove Pro License",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       },
       {
         "command": "terraformguard.buyPro",
         "title": "Get Pro ($19)",
-        "category": "TerraformGuard"
+        "category": "InfraLantern"
       }
     ]
   },

@@ -9,8 +9,8 @@ const MAX_FILE = 1024 * 1024;
 const MAX_MODULE = 8 * MAX_FILE;
 const MAX_FILES = 256;
 const filePattern = /\.(?:tf|tfvars)$/i;
-const plainReport = 'TerraformGuard audits .tf and .tfvars files.';
-const unavailableReport = 'TerraformGuard could not scan the current file.';
+const plainReport = 'InfraLantern audits .tf and .tfvars files.';
+const unavailableReport = 'InfraLantern could not scan the current file.';
 const isTerraform = doc => doc && (filePattern.test(doc.uri.path) ||
   doc.isUntitled && ['terraform', 'terraform-vars'].includes(doc.languageId));
 
@@ -84,7 +84,7 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
       const diagnostic = new api.Diagnostic(new api.Range(line, start, line, Math.min(length, start + 1)),
         finding.message, level[finding.severity]);
       diagnostic.code = finding.id;
-      diagnostic.source = 'TerraformGuard';
+      diagnostic.source = 'InfraLantern';
       return diagnostic;
     });
     diagnostics.set(doc.uri, items);
@@ -126,7 +126,7 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
 
   async function allowed(feature) {
     if (!license.configured()) {
-      await window.showWarningMessage('TerraformGuard Pro licensing is unavailable in this build.');
+      await window.showWarningMessage('InfraLantern Pro licensing is unavailable in this build.');
       return false;
     }
     const revisionAtStart = licenseRevision;
@@ -139,7 +139,7 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
         if (stillAllowed(feature, permit)) return permit;
       }
     } catch { /* Deny if storage or validation fails. */ }
-    await window.showWarningMessage('TerraformGuard Pro requires a currently validated license.');
+    await window.showWarningMessage('InfraLantern Pro requires a currently validated license.');
     return false;
   }
 
@@ -153,14 +153,14 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
   async function scanActive(doc) {
     const scanned = await snapshot(doc);
     if (!scanned) { await window.showWarningMessage(unavailableReport); return null; }
-    if (scanned.skipped) await window.showWarningMessage('TerraformGuard skipped ' + scanned.skipped + ' sibling file(s).');
+    if (scanned.skipped) await window.showWarningMessage('InfraLantern skipped ' + scanned.skipped + ' sibling file(s).');
     return { ...scanned, result: auditFiles(scanned.inputs) };
   }
 
   function command(name, handler) {
     return commands.registerCommand('terraformguard.' + name, async () => {
       try { await handler(); }
-      catch { await window.showWarningMessage('TerraformGuard could not complete the command.'); }
+      catch { await window.showWarningMessage('InfraLantern could not complete the command.'); }
     });
   }
 
@@ -179,7 +179,7 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
       if (!scanned) return;
       scheduleDiagnostics();
       const { score, grade, findings, fileCount } = scanned.result;
-      await window.showInformationMessage('TerraformGuard posture ' + score + '/100 (' + grade + ') · ' +
+      await window.showInformationMessage('InfraLantern posture ' + score + '/100 (' + grade + ') · ' +
         findings.length + ' finding(s) across ' + fileCount + ' file(s).');
     }),
     command('previewFixDiff', async () => {
@@ -190,12 +190,12 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
       const scanned = await scanActive(doc);
       if (!scanned || !stillAllowed('previewFixDiff', permit)) return;
       if (scanned.result.syntaxErrors || scanned.skipped) {
-        await window.showWarningMessage('TerraformGuard withheld fixes until the module can be parsed in full.');
+        await window.showWarningMessage('InfraLantern withheld fixes until the module can be parsed in full.');
         return;
       }
       const current = scanned.inputs.find(input => input.uri.toString() === doc.uri.toString());
       const plan = planFixes(current.source, current.path, scanned.inputs.filter(input => input !== current));
-      if (!plan.diff) { await window.showInformationMessage('TerraformGuard found no safe insertions.'); return; }
+      if (!plan.diff) { await window.showInformationMessage('InfraLantern found no safe insertions.'); return; }
       await window.showTextDocument(await workspace.openTextDocument({ language: 'diff', content: plan.diff }));
     }),
     command('exportReport', async () => {
@@ -213,29 +213,29 @@ function activate(context, api = require('vscode'), license = new PolarLicenseCl
     }),
     command('enterLicense', async () => {
       if (!license.configured()) {
-        await window.showWarningMessage('TerraformGuard Pro licensing is unavailable in this build.');
+        await window.showWarningMessage('InfraLantern Pro licensing is unavailable in this build.');
         return;
       }
-      const key = await window.showInputBox({ title: 'TerraformGuard Pro license', password: true, ignoreFocusOut: true });
+      const key = await window.showInputBox({ title: 'InfraLantern Pro license', password: true, ignoreFocusOut: true });
       if (!key) return;
       const attempt = ++licenseRevision;
       const state = await license.validate(key);
       if (attempt !== licenseRevision) return;
       if (!checkFeatureAccess('exportReport', state).allowed) {
-        await window.showWarningMessage('TerraformGuard could not validate that license.');
+        await window.showWarningMessage('InfraLantern could not validate that license.');
         return;
       }
       await queueKeyChange(() => attempt === licenseRevision ? context.secrets.store(KEY, key.trim()) : undefined);
-      if (attempt === licenseRevision) await window.showInformationMessage('TerraformGuard Pro license validated.');
+      if (attempt === licenseRevision) await window.showInformationMessage('InfraLantern Pro license validated.');
     }),
     command('clearLicense', async () => {
       licenseRevision++;
       await queueKeyChange(() => context.secrets.delete(KEY));
-      await window.showInformationMessage('TerraformGuard Pro license removed.');
+      await window.showInformationMessage('InfraLantern Pro license removed.');
     }),
     command('buyPro', async () => {
       if (!license.configured() || !license.checkoutUrl) {
-        await window.showWarningMessage('TerraformGuard Pro checkout is unavailable in this build.');
+        await window.showWarningMessage('InfraLantern Pro checkout is unavailable in this build.');
         return;
       }
       await api.env.openExternal(api.Uri.parse(license.checkoutUrl));

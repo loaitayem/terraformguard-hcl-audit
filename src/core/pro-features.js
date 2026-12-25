@@ -50,7 +50,7 @@ function exportSarif(result) {
     $schema: SARIF_SCHEMA,
     version: '2.1.0',
     runs: [{
-      tool: { driver: { name: 'TerraformGuard', version: '1.0.0', rules } },
+      tool: { driver: { name: 'InfraLantern', version: '1.0.0', rules } },
       results: result.findings.map((f, i) => {
         const uri = artifactName(f);
         const fingerprint = createHash('sha256').update(JSON.stringify([
@@ -89,7 +89,7 @@ function markdownCell(value) {
 function exportMarkdown(result) {
   const rows = result.findings.map(f => [f.id, f.severity, artifactName(f), f.line, f.column, f.message]);
   return [
-    '# TerraformGuard report', '',
+    '# InfraLantern report', '',
     'Posture score **' + result.score + '/100 (' + result.grade + ')**',
     '',
     '| Rule | Severity | File | Line | Column | Finding |',
