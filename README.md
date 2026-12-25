@@ -73,7 +73,7 @@ for review and saving. Outputs use ordinal file aliases in sorted module path
 order and omit source excerpts and Terraform values.
 
 Install the local package via **Extensions: Install from VSIX…**. This
-extension was built with AI assistance. License is MIT.
+extension was built with AI assistance. Free to use, not to resell: see `LICENSE`.
 
 ## Also from the same maker
 
