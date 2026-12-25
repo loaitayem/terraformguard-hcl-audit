@@ -1,4 +1,6 @@
-# TerraformGuard browser playground
+# InfraLantern browser playground
+
+> InfraLantern was called TerraformGuard until December 2026. The checks are the same. The version in the VS Code store still has the old name. Command ids still start with `terraformguard` and ignore comments still start with `tfguard-disable`, so you do not need to change anything. InfraLantern is our own tool. It is not made or endorsed by HashiCorp.
 
 Audit one Terraform .tf or .tfvars file in the browser. Pick a sample, paste HCL, or open an input with the file picker or by dropping it onto the editor. Filter findings by severity, rule, and text. Review the additions-only unified diff and download SARIF 2.1.0, CSV, or Markdown.
 
