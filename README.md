@@ -6,7 +6,7 @@ Audit one Terraform .tf or .tfvars file in the browser. Pick a sample, paste HCL
 
 Audits and exports run in memory. The page fetches its static assets from its host. **Verify Zero Network Egress** issues an empty same-origin fetch so you can observe the browser enforcing the `connect-src 'none'` policy. Reports use generic file aliases and omit source values. The Exposed sample uses a synthetic credential to demonstrate redaction. The score covers 16 static checks, including support for the extension's explicit suppressions. A Terraform plan and runtime checks are still needed for compliance review.
 
-Built with AI assistance. MIT licensed.
+Built with AI assistance. Free to use, not to resell: see `LICENSE`.
 
 ## Local verification
 
