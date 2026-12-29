@@ -5,7 +5,7 @@
 > InfraLantern was called TerraformGuard until December 2026. The checks are the same. The version in the VS Code store still has the old name. Command ids still start with `terraformguard` and ignore comments still start with `tfguard-disable`, so you do not need to change anything. InfraLantern is our own tool. It is not made or endorsed by HashiCorp.
 
 > **Interactive Browser Playground (zero egress):** https://loaitayem.github.io/terraformguard-hcl-audit/
-> **Free launch edition (v1.0.0):** Every free-tier Terraform HCL & IAM check (TG-000 through TG-015) runs 100% offline. Pro license checkout is opening soon — see this repository for release updates.
+> **Free launch edition (v1.0.0):** Every free-tier Terraform HCL & IAM check (TG-000 through TG-015) runs 100% offline.
 
 
 InfraLantern audits Terraform HCL and cloud IAM in VS Code. Open a .tf or
@@ -81,4 +81,4 @@ extension was built with AI assistance. Free to use, not to resell: see `LICENSE
 
 GuardSuite runs six other offline audits (env files, OpenAPI, GitHub Actions, Dockerfiles, SQL migrations, Kubernetes) over a whole repository with CI gates and report files. Free in-browser playground: https://loaitayem.github.io/guardsuite-cli/ .
 
-© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](../LICENSE).
